@@ -1,5 +1,7 @@
 # proxyforge
 
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/loaders)
+
 A fast, single-binary CLI to **harvest public proxies, verify them with a real egress request, and serve the live ones through a rotating local proxy** — for web scraping, connectivity testing, and privacy research.
 
 Written in Rust on `tokio`: the checker is raw async sockets, so the concurrency ceiling is your network, not the runtime — it validates tens of thousands of candidates per run and ships as one dependency-free executable.
@@ -67,8 +69,8 @@ proxyforge run --concurrency 5000 --timeout 5
 
 Edit [`config.toml`](config.toml): `[settings]` tunes checking, the bridge, and the
 output directory; `[sources]` lists feeds per protocol. Duplicates across sources are
-removed automatically. The default `check_url` is a plain-HTTP IP echo so the checker
-can read the exit IP without TLS; with no config file present, built-in defaults apply.
+removed automatically. The default `check_url` is an HTTPS IP echo, which the checker
+fetches *through* each proxy over real TLS; with no config file present, built-in defaults apply.
 
 ## How it works
 
@@ -103,6 +105,12 @@ Built on the public proxy lists maintained by the community — including
 [proxifly/free-proxy-list](https://github.com/proxifly/free-proxy-list) — and the
 Rust crates [`tokio`](https://tokio.rs), [`reqwest`](https://github.com/seanmonstar/reqwest),
 and [`clap`](https://github.com/clap-rs/clap).
+
+## Community
+
+Questions, proxy-source suggestions, or want to help shape proxyforge? Join the Discord:
+
+**https://discord.com/invite/loaders**
 
 ## License
 
