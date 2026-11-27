@@ -1,0 +1,9 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# proxyforge runtime output
+proxies/
+pool.json
+*.log
